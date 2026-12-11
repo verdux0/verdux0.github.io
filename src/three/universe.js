@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { Stage } from './Stage.js';
 import { Planet } from './Planet.js';
 import { RotationControls } from './RotationControls.js';
+import { NavArrows } from './NavArrows.js';
 import { Card } from '../ui/card.js';
 
 const SLIDE = 14; // distancia a la que se aparta un planeta al cambiar
@@ -81,8 +82,11 @@ export function createUniverse({ data, canvas, cardEl, titleEl, hintEl, prevBtn,
     if (e.key === 'ArrowRight') goTo(index + 1);
   });
 
+  const arrows = new NavArrows(stage, prevBtn, nextBtn);
+
   stage.onUpdate((dt) => {
     controls.update(dt);
+    arrows.update(dt);
     planets.forEach((p) => {
       p.update(dt);
       // Solo se dibujan los planetas que están en pantalla o entrando.

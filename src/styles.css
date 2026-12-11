@@ -78,27 +78,23 @@ button { font: inherit; }
 }
 .hint.gone { opacity: 0; }
 
-/* Flechas entre planetas */
+/* Flechas entre planetas: el dibujo es 3D (NavArrows.js); estos botones invisibles van encima
+   para el clic, el teclado y los lectores de pantalla. */
 .nav-arrow {
   position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
+  left: 0; top: 0;
+  transform: translate(-50%, -50%);
   z-index: 10;
-  width: 48px; height: 48px;
+  width: 72px; height: 72px;
   border-radius: 50%;
-  border: 1px solid var(--line);
-  background: var(--panel);
-  color: var(--text);
-  font-size: 2rem;
-  line-height: 1;
-  padding-bottom: 4px;
+  border: 0;
+  background: transparent;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
-.nav-arrow:hover { border-color: var(--accent); }
+.nav-arrow:focus-visible { outline: 2px solid #ffd23f; outline-offset: 2px; }
 .nav-arrow[hidden] { display: none; }
-.nav-arrow.prev { left: max(12px, env(safe-area-inset-left)); }
-.card-open .nav-arrow.next { visibility: hidden; } /* el cartel ocupa ese lado */
-.nav-arrow.next { right: max(12px, env(safe-area-inset-right)); }
+.card-open .nav-arrow { visibility: hidden; } /* con el cartel abierto se ocultan */
 
 /* ---------- Cartel de proyecto ---------- */
 .card {
