@@ -50,13 +50,15 @@ export class NavArrows {
 
   update(dt) {
     this.time += dt;
-    const side = this.#halfWidth() > SIDE_GAP + 0.9; // ¿caben a los lados?
+    const halfW = this.#halfWidth();
+    const side = this.stage.camera.aspect >= 1; // horizontal: a los lados; vertical: debajo
+    const gap = Math.min(SIDE_GAP, halfW - 0.55);
     const rect = this.stage.canvas.getBoundingClientRect();
     for (const it of this.items) {
       const show = !it.btn.hidden && !document.body.classList.contains('card-open');
       it.mesh.visible = show;
       if (!show) continue;
-      const x = side ? it.dir * SIDE_GAP : it.dir * 1.1;
+      const x = side ? it.dir * gap : it.dir * 1.1;
       const halfH = this.stage.camera.position.z * Math.tan(THREE.MathUtils.degToRad(this.stage.camera.fov) / 2);
       const y = side ? 0 : Math.max(BELOW, -(halfH - 1.4)); // debajo del planeta, sin pisar el título
       // Pequeño vaivén hacia su dirección y giro suave; crece al pasar el ratón.
