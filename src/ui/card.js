@@ -1,3 +1,5 @@
+import { projectLink } from '../listView.js';
+
 // Cartel común para proyectos. En ordenador sale a la derecha; en móvil sube desde abajo (lo decide el CSS).
 export class Card {
   constructor(el, { onClose } = {}) {
@@ -22,9 +24,16 @@ export class Card {
     this.fields.tech.replaceChildren(
       ...(project.tech || []).map((t) => Object.assign(document.createElement('li'), { textContent: t })),
     );
-    this.fields.url.hidden = !project.url;
-    if (project.url) this.fields.url.href = project.url;
+    this.fields.tech.hidden = !project.tech?.length;
+    const link = projectLink(project);
+    this.fields.url.hidden = !link;
+    if (link) {
+      this.fields.url.href = link.href;
+      this.fields.url.textContent = link.label;
+      this.fields.url.target = link.external ? '_blank' : '_self';
+    }
     this.el.hidden = false;
+    document.body.classList.add('card-open');
     requestAnimationFrame(() => this.el.classList.add('open'));
   }
 
@@ -32,6 +41,7 @@ export class Card {
     if (!this.isOpen) return;
     this.el.classList.remove('open');
     this.el.hidden = true;
+    document.body.classList.remove('card-open');
     this.onClose?.();
   }
 }

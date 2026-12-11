@@ -78,6 +78,28 @@ button { font: inherit; }
 }
 .hint.gone { opacity: 0; }
 
+/* Flechas entre planetas */
+.nav-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--text);
+  font-size: 2rem;
+  line-height: 1;
+  padding-bottom: 4px;
+  cursor: pointer;
+}
+.nav-arrow:hover { border-color: var(--accent); }
+.nav-arrow[hidden] { display: none; }
+.nav-arrow.prev { left: max(12px, env(safe-area-inset-left)); }
+.card-open .nav-arrow.next { visibility: hidden; } /* el cartel ocupa ese lado */
+.nav-arrow.next { right: max(12px, env(safe-area-inset-right)); }
+
 /* ---------- Cartel de proyecto ---------- */
 .card {
   position: fixed;

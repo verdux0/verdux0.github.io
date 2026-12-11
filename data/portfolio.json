@@ -1,5 +1,5 @@
 {
-  "_comment": "Fuente única de verdad del portfolio. Todo lo que pone TODO es de relleno: cámbialo por tus datos reales. Añadir un proyecto = añadir un objeto a 'projects' de su planeta.",
+  "_comment": "Fuente única de verdad del portfolio. Todo lo que pone TODO es de relleno: cámbialo por tus datos reales. Añadir un proyecto = añadir un objeto a 'projects' de su planeta. En el planeta Arte, cada edificio es una galería: sus imágenes van en 'gallery' (las genera 'npm run images').",
   "profile": {
     "name": "verduxo",
     "birthYear": 2000,
@@ -21,81 +21,282 @@
           "name": "In This Life",
           "what": "Diario personal con estética de MMORPG. PWA que funciona sin conexión.",
           "learned": "TODO: qué aprendiste haciéndolo",
-          "tech": ["PWA", "JavaScript"],
+          "tech": [
+            "PWA",
+            "JavaScript"
+          ],
           "url": "https://github.com/verdux0/in-this-life",
-          "building": { "type": "castle" }
+          "building": {
+            "type": "castle"
+          }
         },
         {
           "id": "uce-app",
           "name": "UCE App",
           "what": "App interna para mesas, asistencia y herramientas de mesa. Demo con datos ficticios.",
           "learned": "TODO: qué aprendiste haciéndolo",
-          "tech": ["TypeScript"],
+          "tech": [
+            "TypeScript"
+          ],
           "url": "https://github.com/verdux0/uce-app",
-          "building": { "type": "tower" }
+          "building": {
+            "type": "tower"
+          }
         },
         {
           "id": "anonchat",
           "name": "AnonChat",
           "what": "Plataforma para que los empleados envíen quejas y sugerencias a Recursos Humanos de forma anónima.",
           "learned": "TODO: qué aprendiste haciéndolo",
-          "tech": ["PHP"],
+          "tech": [
+            "PHP"
+          ],
           "url": "https://github.com/verdux0/anonchat",
-          "building": { "type": "dome" }
+          "building": {
+            "type": "dome"
+          }
         },
         {
           "id": "flexbox-playground",
           "name": "Flexbox Playground",
           "what": "Herramienta sin conexión para configurar Flexbox desde un panel y ver el resultado en tiempo real.",
           "learned": "TODO: qué aprendiste haciéndolo",
-          "tech": ["JavaScript", "CSS"],
+          "tech": [
+            "JavaScript",
+            "CSS"
+          ],
           "url": "https://github.com/verdux0/flexbox-playground",
-          "building": { "type": "house" }
+          "building": {
+            "type": "house"
+          }
         },
         {
           "id": "powerscan",
           "name": "PowerScan",
           "what": "Script para escanear, filtrar y automatizar.",
           "learned": "TODO: qué aprendiste haciéndolo",
-          "tech": ["PowerShell"],
+          "tech": [
+            "PowerShell"
+          ],
           "url": "https://github.com/verdux0/powerscan",
-          "building": { "type": "antenna" }
+          "building": {
+            "type": "antenna"
+          }
         },
         {
           "id": "ansi-html-tags",
           "name": "ANSI HTML Tags",
           "what": "Forma fácil de crear banners de colores para la terminal.",
           "learned": "TODO: qué aprendiste haciéndolo",
-          "tech": ["JavaScript"],
+          "tech": [
+            "JavaScript"
+          ],
           "url": "https://github.com/verdux0/ansi-html-tags",
-          "building": { "type": "pyramid" }
+          "building": {
+            "type": "pyramid"
+          }
         },
         {
           "id": "makinamania-downloader",
           "name": "MAKINAMANIA Downloader",
           "what": "Recopila enlaces de descarga del foro MAKINAMANIA.net.",
           "learned": "TODO: qué aprendiste haciéndolo",
-          "tech": ["Java"],
+          "tech": [
+            "Java"
+          ],
           "url": "https://github.com/verdux0/MAKINAMANIA-downloader",
-          "building": { "type": "factory" }
+          "building": {
+            "type": "factory"
+          }
         }
       ]
     },
     {
       "id": "arte",
       "name": "Grafiti / Arte",
-      "description": "TODO: tu obra de grafiti y arte.",
+      "description": "Galerías de graffiti, tatuaje, logos, dibujos y lettering.",
       "color": "#c2456b",
       "accent": "#ffb3c7",
       "projects": [
         {
-          "id": "arte-ejemplo",
-          "name": "TODO: pieza de ejemplo",
-          "what": "TODO: qué es",
+          "id": "graffiti",
+          "name": "Graffiti",
+          "what": "Piezas y murales con spray. TODO: cámbialo si quieres",
           "learned": "TODO: qué aprendiste",
-          "tech": ["Spray"],
-          "url": "",
-          "building": { "type": "house" }
+          "tech": [],
+          "building": {
+            "type": "castle"
+          },
+          "gallery": [
+            {
+              "src": "/arte/graffiti/graffiti-1.webp",
+              "thumb": "/arte/graffiti/graffiti-1-thumb.webp",
+              "alt": "TODO: describe la imagen 1",
+              "title": "TODO Graffiti 1",
+              "width": 1200,
+              "height": 900
+            },
+            {
+              "src": "/arte/graffiti/graffiti-2.webp",
+              "thumb": "/arte/graffiti/graffiti-2-thumb.webp",
+              "alt": "TODO: describe la imagen 2",
+              "title": "TODO Graffiti 2",
+              "width": 1200,
+              "height": 900
+            },
+            {
+              "src": "/arte/graffiti/graffiti-3.webp",
+              "thumb": "/arte/graffiti/graffiti-3-thumb.webp",
+              "alt": "TODO: describe la imagen 3",
+              "title": "TODO Graffiti 3",
+              "width": 1200,
+              "height": 900
+            }
+          ]
+        },
+        {
+          "id": "tatuaje",
+          "name": "Tatuaje",
+          "what": "Diseños de tatuaje. TODO: cámbialo si quieres",
+          "learned": "TODO: qué aprendiste",
+          "tech": [],
+          "building": {
+            "type": "dome"
+          },
+          "gallery": [
+            {
+              "src": "/arte/tatuaje/tatuaje-1.webp",
+              "thumb": "/arte/tatuaje/tatuaje-1-thumb.webp",
+              "alt": "TODO: describe la imagen 1",
+              "title": "TODO Tatuaje 1",
+              "width": 1200,
+              "height": 900
+            },
+            {
+              "src": "/arte/tatuaje/tatuaje-2.webp",
+              "thumb": "/arte/tatuaje/tatuaje-2-thumb.webp",
+              "alt": "TODO: describe la imagen 2",
+              "title": "TODO Tatuaje 2",
+              "width": 1200,
+              "height": 900
+            },
+            {
+              "src": "/arte/tatuaje/tatuaje-3.webp",
+              "thumb": "/arte/tatuaje/tatuaje-3-thumb.webp",
+              "alt": "TODO: describe la imagen 3",
+              "title": "TODO Tatuaje 3",
+              "width": 1200,
+              "height": 900
+            }
+          ]
+        },
+        {
+          "id": "logos",
+          "name": "Logos",
+          "what": "Identidades y logotipos. TODO: cámbialo si quieres",
+          "learned": "TODO: qué aprendiste",
+          "tech": [],
+          "building": {
+            "type": "tower"
+          },
+          "gallery": [
+            {
+              "src": "/arte/logos/logos-1.webp",
+              "thumb": "/arte/logos/logos-1-thumb.webp",
+              "alt": "TODO: describe la imagen 1",
+              "title": "TODO Logos 1",
+              "width": 1200,
+              "height": 900
+            },
+            {
+              "src": "/arte/logos/logos-2.webp",
+              "thumb": "/arte/logos/logos-2-thumb.webp",
+              "alt": "TODO: describe la imagen 2",
+              "title": "TODO Logos 2",
+              "width": 1200,
+              "height": 900
+            },
+            {
+              "src": "/arte/logos/logos-3.webp",
+              "thumb": "/arte/logos/logos-3-thumb.webp",
+              "alt": "TODO: describe la imagen 3",
+              "title": "TODO Logos 3",
+              "width": 1200,
+              "height": 900
+            }
+          ]
+        },
+        {
+          "id": "dibujos",
+          "name": "Dibujos",
+          "what": "Dibujo libre y bocetos. TODO: cámbialo si quieres",
+          "learned": "TODO: qué aprendiste",
+          "tech": [],
+          "building": {
+            "type": "house"
+          },
+          "gallery": [
+            {
+              "src": "/arte/dibujos/dibujos-1.webp",
+              "thumb": "/arte/dibujos/dibujos-1-thumb.webp",
+              "alt": "TODO: describe la imagen 1",
+              "title": "TODO Dibujos 1",
+              "width": 1200,
+              "height": 900
+            },
+            {
+              "src": "/arte/dibujos/dibujos-2.webp",
+              "thumb": "/arte/dibujos/dibujos-2-thumb.webp",
+              "alt": "TODO: describe la imagen 2",
+              "title": "TODO Dibujos 2",
+              "width": 1200,
+              "height": 900
+            },
+            {
+              "src": "/arte/dibujos/dibujos-3.webp",
+              "thumb": "/arte/dibujos/dibujos-3-thumb.webp",
+              "alt": "TODO: describe la imagen 3",
+              "title": "TODO Dibujos 3",
+              "width": 1200,
+              "height": 900
+            }
+          ]
+        },
+        {
+          "id": "lettering",
+          "name": "Lettering",
+          "what": "Letras dibujadas a mano. TODO: cámbialo si quieres",
+          "learned": "TODO: qué aprendiste",
+          "tech": [],
+          "building": {
+            "type": "pyramid"
+          },
+          "gallery": [
+            {
+              "src": "/arte/lettering/lettering-1.webp",
+              "thumb": "/arte/lettering/lettering-1-thumb.webp",
+              "alt": "TODO: describe la imagen 1",
+              "title": "TODO Lettering 1",
+              "width": 1200,
+              "height": 900
+            },
+            {
+              "src": "/arte/lettering/lettering-2.webp",
+              "thumb": "/arte/lettering/lettering-2-thumb.webp",
+              "alt": "TODO: describe la imagen 2",
+              "title": "TODO Lettering 2",
+              "width": 1200,
+              "height": 900
+            },
+            {
+              "src": "/arte/lettering/lettering-3.webp",
+              "thumb": "/arte/lettering/lettering-3-thumb.webp",
+              "alt": "TODO: describe la imagen 3",
+              "title": "TODO Lettering 3",
+              "width": 1200,
+              "height": 900
+            }
+          ]
         }
       ]
     },
@@ -107,13 +308,43 @@
       "accent": "#9cffc9",
       "projects": [
         {
-          "id": "ciber-ejemplo",
-          "name": "TODO: proyecto de ejemplo",
+          "id": "ciber-ctf",
+          "name": "TODO: retos CTF",
           "what": "TODO: qué es",
           "learned": "TODO: qué aprendiste",
-          "tech": ["Linux"],
+          "tech": [
+            "Linux"
+          ],
           "url": "",
-          "building": { "type": "antenna" }
+          "building": {
+            "type": "antenna"
+          }
+        },
+        {
+          "id": "ciber-lab",
+          "name": "TODO: laboratorio",
+          "what": "TODO: qué es",
+          "learned": "TODO: qué aprendiste",
+          "tech": [
+            "Redes"
+          ],
+          "url": "",
+          "building": {
+            "type": "factory"
+          }
+        },
+        {
+          "id": "ciber-herramienta",
+          "name": "TODO: herramienta",
+          "what": "TODO: qué es",
+          "learned": "TODO: qué aprendiste",
+          "tech": [
+            "Python"
+          ],
+          "url": "",
+          "building": {
+            "type": "tower"
+          }
         }
       ]
     }
@@ -124,11 +355,21 @@
     "nodes": {
       "hola": {
         "text": "TODO: saludo del astronauta",
-        "options": [{ "label": "¿Quién eres?", "next": "quien" }]
+        "options": [
+          {
+            "label": "¿Quién eres?",
+            "next": "quien"
+          }
+        ]
       },
       "quien": {
         "text": "TODO: respuesta",
-        "options": [{ "label": "Volver", "next": "hola" }]
+        "options": [
+          {
+            "label": "Volver",
+            "next": "hola"
+          }
+        ]
       }
     }
   }

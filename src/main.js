@@ -35,6 +35,8 @@ async function setView(view) {
         cardEl: document.getElementById('card'),
         titleEl: document.getElementById('planet-title'),
         hintEl: document.getElementById('hint'),
+        prevBtn: document.getElementById('prev-planet'),
+        nextBtn: document.getElementById('next-planet'),
       });
     }
     universe.start();

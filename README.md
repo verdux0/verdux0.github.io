@@ -33,9 +33,25 @@ Añadir un proyecto es añadir un objeto a `projects` de su planeta:
 Tipos de edificio: `tower`, `house`, `dome`, `antenna`, `pyramid`, `castle`, `factory` (se definen en `src/three/buildings.js`).
 Los edificios se colocan solos sobre el planeta. Los textos con `TODO` son de relleno.
 
+## Galerías de arte
+
+En el planeta Arte cada edificio es una galería con su propia página (`/galeria/graffiti/`, `/galeria/tatuaje/`...).
+Las imágenes viven en el propio repo, en WebP optimizado; las rutas están en el JSON, así que cambiar a otro alojamiento
+(Cloudinary, etc.) sería solo cambiar esas rutas.
+
+1. Mete tus fotos en `arte-originales/<galería>/` (por ejemplo `arte-originales/graffiti/`). Esa carpeta no se sube a GitHub.
+2. Ejecuta `npm run images`: crea las versiones WebP (grande y miniatura) en `public/arte/` y las añade al JSON.
+3. Rellena el `alt` (descripción) y el `title` de cada imagen en `data/portfolio.json`.
+
+Las imágenes actuales son de relleno; desaparecen solas en cuanto añades una real a esa galería.
+Para una galería nueva, añade un proyecto con `"gallery": []` al planeta Arte y crea su carpeta.
+
 ## Estructura
 
 - `src/listView.js`: vista lista (HTML real; se escribe en `index.html` al compilar, bueno para SEO).
+- `src/galleryView.js`: páginas de galería (se generan al compilar).
+- `scripts/optimize-images.mjs`: optimiza tus imágenes a WebP.
+- `src/three/universe.js`: vista 3D, cambio de planeta con flechas.
 - `src/three/Stage.js`: escena, cámara, luces y bucle.
 - `src/three/Planet.js`: planeta genérico construido desde los datos.
 - `src/three/buildings.js`: edificios low-poly con primitivas.

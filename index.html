@@ -15,9 +15,11 @@
       <button type="button" data-view="list" aria-pressed="false">Lista</button>
     </div>
 
-    <div id="space" aria-hidden="true">
-      <canvas id="scene"></canvas>
-      <p class="planet-title" id="planet-title"></p>
+    <div id="space">
+      <canvas id="scene" aria-hidden="true"></canvas>
+      <p class="planet-title" id="planet-title" aria-live="polite"></p>
+      <button type="button" class="nav-arrow prev" id="prev-planet" hidden>‹</button>
+      <button type="button" class="nav-arrow next" id="next-planet" hidden>›</button>
       <p class="hint" id="hint">Arrastra para girar · toca un edificio</p>
     </div>
 

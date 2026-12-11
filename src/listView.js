@@ -2,15 +2,23 @@
 // Es una función pura (datos -> texto HTML) para poder usarla en dos sitios:
 // al compilar (se escribe dentro de index.html, bueno para SEO) y en el navegador.
 
-const esc = (s = '') =>
+export const esc = (s = '') =>
   String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+
+// Enlace de un proyecto: su URL, o su página de galería si la tiene.
+export const projectLink = (p) =>
+  p.gallery?.length ? { href: `/galeria/${p.id}/`, label: `Ver galería (${p.gallery.length})`, external: false }
+  : p.url ? { href: p.url, label: 'Ver proyecto', external: true }
+  : null;
 
 export const ageFrom = (birthYear, now = new Date()) => now.getFullYear() - birthYear;
 
 function renderProject(p) {
   const tech = (p.tech || []).map((t) => `<li>${esc(t)}</li>`).join('');
-  const link = p.url
-    ? `<a class="project-link" href="${esc(p.url)}" target="_blank" rel="noopener">Ver proyecto</a>`
+  const techList = tech ? `<ul class="tech" aria-label="Tecnologías">${tech}</ul>` : '';
+  const l = projectLink(p);
+  const link = l
+    ? `<a class="project-link" href="${esc(l.href)}"${l.external ? ' target="_blank" rel="noopener"' : ''}>${esc(l.label)}</a>`
     : '';
   return `
       <article class="project" id="proyecto-${esc(p.id)}">
@@ -19,7 +27,7 @@ function renderProject(p) {
           <dt>Qué es</dt><dd>${esc(p.what)}</dd>
           <dt>Qué aprendí</dt><dd>${esc(p.learned)}</dd>
         </dl>
-        <ul class="tech" aria-label="Tecnologías">${tech}</ul>
+        ${techList}
         ${link}
       </article>`;
 }

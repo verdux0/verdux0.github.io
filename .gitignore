@@ -1,3 +1,7 @@
 node_modules
 dist
 .DS_Store
+# Originales pesados: solo se suben las versiones WebP optimizadas de public/arte/
+arte-originales/**/*
+!arte-originales/*/
+!arte-originales/*/.gitkeep
