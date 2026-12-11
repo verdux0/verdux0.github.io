@@ -1,0 +1,135 @@
+{
+  "_comment": "Fuente única de verdad del portfolio. Todo lo que pone TODO es de relleno: cámbialo por tus datos reales. Añadir un proyecto = añadir un objeto a 'projects' de su planeta.",
+  "profile": {
+    "name": "verduxo",
+    "birthYear": 2000,
+    "origin": "TODO: de dónde eres",
+    "photo": "",
+    "github": "https://github.com/verdux0",
+    "tagline": "TODO: una frase sobre ti"
+  },
+  "planets": [
+    {
+      "id": "programacion",
+      "name": "Programación",
+      "description": "Proyectos de código publicados en GitHub.",
+      "color": "#3b6fd8",
+      "accent": "#7fd1ff",
+      "projects": [
+        {
+          "id": "in-this-life",
+          "name": "In This Life",
+          "what": "Diario personal con estética de MMORPG. PWA que funciona sin conexión.",
+          "learned": "TODO: qué aprendiste haciéndolo",
+          "tech": ["PWA", "JavaScript"],
+          "url": "https://github.com/verdux0/in-this-life",
+          "building": { "type": "castle" }
+        },
+        {
+          "id": "uce-app",
+          "name": "UCE App",
+          "what": "App interna para mesas, asistencia y herramientas de mesa. Demo con datos ficticios.",
+          "learned": "TODO: qué aprendiste haciéndolo",
+          "tech": ["TypeScript"],
+          "url": "https://github.com/verdux0/uce-app",
+          "building": { "type": "tower" }
+        },
+        {
+          "id": "anonchat",
+          "name": "AnonChat",
+          "what": "Plataforma para que los empleados envíen quejas y sugerencias a Recursos Humanos de forma anónima.",
+          "learned": "TODO: qué aprendiste haciéndolo",
+          "tech": ["PHP"],
+          "url": "https://github.com/verdux0/anonchat",
+          "building": { "type": "dome" }
+        },
+        {
+          "id": "flexbox-playground",
+          "name": "Flexbox Playground",
+          "what": "Herramienta sin conexión para configurar Flexbox desde un panel y ver el resultado en tiempo real.",
+          "learned": "TODO: qué aprendiste haciéndolo",
+          "tech": ["JavaScript", "CSS"],
+          "url": "https://github.com/verdux0/flexbox-playground",
+          "building": { "type": "house" }
+        },
+        {
+          "id": "powerscan",
+          "name": "PowerScan",
+          "what": "Script para escanear, filtrar y automatizar.",
+          "learned": "TODO: qué aprendiste haciéndolo",
+          "tech": ["PowerShell"],
+          "url": "https://github.com/verdux0/powerscan",
+          "building": { "type": "antenna" }
+        },
+        {
+          "id": "ansi-html-tags",
+          "name": "ANSI HTML Tags",
+          "what": "Forma fácil de crear banners de colores para la terminal.",
+          "learned": "TODO: qué aprendiste haciéndolo",
+          "tech": ["JavaScript"],
+          "url": "https://github.com/verdux0/ansi-html-tags",
+          "building": { "type": "pyramid" }
+        },
+        {
+          "id": "makinamania-downloader",
+          "name": "MAKINAMANIA Downloader",
+          "what": "Recopila enlaces de descarga del foro MAKINAMANIA.net.",
+          "learned": "TODO: qué aprendiste haciéndolo",
+          "tech": ["Java"],
+          "url": "https://github.com/verdux0/MAKINAMANIA-downloader",
+          "building": { "type": "factory" }
+        }
+      ]
+    },
+    {
+      "id": "arte",
+      "name": "Grafiti / Arte",
+      "description": "TODO: tu obra de grafiti y arte.",
+      "color": "#c2456b",
+      "accent": "#ffb3c7",
+      "projects": [
+        {
+          "id": "arte-ejemplo",
+          "name": "TODO: pieza de ejemplo",
+          "what": "TODO: qué es",
+          "learned": "TODO: qué aprendiste",
+          "tech": ["Spray"],
+          "url": "",
+          "building": { "type": "house" }
+        }
+      ]
+    },
+    {
+      "id": "ciberseguridad",
+      "name": "Ciberseguridad",
+      "description": "TODO: retos, laboratorios y herramientas de seguridad.",
+      "color": "#2f9e6a",
+      "accent": "#9cffc9",
+      "projects": [
+        {
+          "id": "ciber-ejemplo",
+          "name": "TODO: proyecto de ejemplo",
+          "what": "TODO: qué es",
+          "learned": "TODO: qué aprendiste",
+          "tech": ["Linux"],
+          "url": "",
+          "building": { "type": "antenna" }
+        }
+      ]
+    }
+  ],
+  "astronaut": {
+    "_comment": "Diálogo guionizado (paso 5). Cada nodo tiene texto y opciones que llevan a otro nodo.",
+    "start": "hola",
+    "nodes": {
+      "hola": {
+        "text": "TODO: saludo del astronauta",
+        "options": [{ "label": "¿Quién eres?", "next": "quien" }]
+      },
+      "quien": {
+        "text": "TODO: respuesta",
+        "options": [{ "label": "Volver", "next": "hola" }]
+      }
+    }
+  }
+}

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>verduxo · Portfolio</title>
+    <meta name="description" content="Portfolio de verduxo: programación, grafiti y ciberseguridad, explorables como un universo 3D o como lista." />
+    <meta name="theme-color" content="#05060f" />
+    <script>document.documentElement.classList.add("js")</script>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <div class="view-toggle" role="group" aria-label="Tipo de vista">
+      <button type="button" data-view="3d" aria-pressed="true">3D</button>
+      <button type="button" data-view="list" aria-pressed="false">Lista</button>
+    </div>
+
+    <div id="space" aria-hidden="true">
+      <canvas id="scene"></canvas>
+      <p class="planet-title" id="planet-title"></p>
+      <p class="hint" id="hint">Arrastra para girar · toca un edificio</p>
+    </div>
+
+    <aside id="card" class="card" role="dialog" aria-modal="false" aria-labelledby="card-title" hidden>
+      <button type="button" class="card-close" aria-label="Cerrar">×</button>
+      <h2 id="card-title"></h2>
+      <dl>
+        <dt>Qué es</dt><dd data-field="what"></dd>
+        <dt>Qué aprendí</dt><dd data-field="learned"></dd>
+      </dl>
+      <ul class="tech" data-field="tech" aria-label="Tecnologías"></ul>
+      <a class="project-link" data-field="url" target="_blank" rel="noopener">Ver proyecto</a>
+    </aside>
+
+    <main id="list-view"><!--LIST--></main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
