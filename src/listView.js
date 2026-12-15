@@ -11,6 +11,9 @@ export const projectLink = (p) =>
   : p.url ? { href: p.url, label: 'Ver proyecto', external: true }
   : null;
 
+// Un proyecto con "hidden": true se queda en los datos pero no aparece en ninguna vista (para recuperarlo, bórralo o pon false).
+export const visibleProjects = (planet) => planet.projects.filter((p) => !p.hidden);
+
 export const ageFrom = (birthYear, now = new Date()) => now.getFullYear() - birthYear;
 
 // Los textos pendientes ("TODO: ...") no se publican en la lista: un campo que empieza por TODO se omite,
@@ -39,7 +42,7 @@ function renderProject(p) {
 }
 
 function renderPlanet(planet) {
-  const projects = planet.projects.filter((p) => clean(p.name));
+  const projects = visibleProjects(planet).filter((p) => clean(p.name));
   const desc = clean(planet.description);
   return `
     <section class="planet-section" id="planeta-${esc(planet.id)}" style="--planet:${esc(planet.accent || planet.color)}">

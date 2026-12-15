@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { esc, projectLink } from '../listView.js';
+import { clean, esc, projectLink } from '../listView.js';
 import { PLANET_RADIUS } from '../three/Planet.js';
 
 // Carteles de terminal antigua que flotan junto a cada edificio, unidos a él con una línea.
@@ -17,7 +17,7 @@ const fileName = (p) => `${p.id}.txt`;
 
 function miniHTML(p) {
   return `<p class="term-name"><span class="term-prompt">&gt;</span> ${esc(p.name)}<span class="term-cursor" aria-hidden="true"></span></p>
-    <p class="term-what">${esc(p.what)}</p>`;
+    <p class="term-what">${esc(clean(p.what))}</p>`;
 }
 
 function fullHTML(p) {
@@ -31,8 +31,8 @@ function fullHTML(p) {
     <p class="term-cmd"><span class="term-prompt">$</span> cat ${esc(fileName(p))}</p>
     <h2 class="term-title" id="term-title-${esc(p.id)}">${esc(p.name)}</h2>
     <dl>
-      <dt># qué es</dt><dd>${esc(p.what)}</dd>
-      <dt># qué aprendí</dt><dd>${esc(p.learned)}</dd>
+      ${clean(p.what) ? `<dt># qué es</dt><dd>${esc(clean(p.what))}</dd>` : ''}
+      ${clean(p.learned) ? `<dt># qué aprendí</dt><dd>${esc(clean(p.learned))}</dd>` : ''}
     </dl>
     ${tech ? `<ul class="term-tech" aria-label="Tecnologías">${tech}</ul>` : ''}
     ${

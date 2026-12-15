@@ -17,6 +17,20 @@
       "accent": "#7fd1ff",
       "projects": [
         {
+          "id": "circuitek",
+          "name": "Circuitek",
+          "what": "Editor de fotos glitch que simula el circuit bending de una cámara. Todo se procesa en tu navegador.",
+          "learned": "TODO: qué aprendiste haciéndolo",
+          "tech": [
+            "TypeScript",
+            "Vite"
+          ],
+          "url": "https://github.com/verdux0/circuitek",
+          "building": {
+            "type": "factory"
+          }
+        },
+        {
           "id": "in-this-life",
           "name": "In This Life",
           "what": "Diario personal con estética de MMORPG. PWA que funciona sin conexión.",
@@ -28,7 +42,8 @@
           "url": "https://github.com/verdux0/in-this-life",
           "building": {
             "type": "castle"
-          }
+          },
+          "hidden": true
         },
         {
           "id": "uce-app",
@@ -41,7 +56,8 @@
           "url": "https://github.com/verdux0/uce-app",
           "building": {
             "type": "tower"
-          }
+          },
+          "hidden": true
         },
         {
           "id": "anonchat",
@@ -54,7 +70,8 @@
           "url": "https://github.com/verdux0/anonchat",
           "building": {
             "type": "dome"
-          }
+          },
+          "hidden": true
         },
         {
           "id": "flexbox-playground",
@@ -68,7 +85,8 @@
           "url": "https://github.com/verdux0/flexbox-playground",
           "building": {
             "type": "house"
-          }
+          },
+          "hidden": true
         },
         {
           "id": "powerscan",
@@ -81,7 +99,8 @@
           "url": "https://github.com/verdux0/powerscan",
           "building": {
             "type": "antenna"
-          }
+          },
+          "hidden": true
         },
         {
           "id": "ansi-html-tags",
@@ -94,7 +113,8 @@
           "url": "https://github.com/verdux0/ansi-html-tags",
           "building": {
             "type": "pyramid"
-          }
+          },
+          "hidden": true
         },
         {
           "id": "makinamania-downloader",
@@ -107,7 +127,8 @@
           "url": "https://github.com/verdux0/MAKINAMANIA-downloader",
           "building": {
             "type": "factory"
-          }
+          },
+          "hidden": true
         }
       ]
     },
@@ -303,10 +324,26 @@
     {
       "id": "ciberseguridad",
       "name": "Ciberseguridad",
-      "description": "TODO: retos, laboratorios y herramientas de seguridad.",
+      "description": "Retos y laboratorios de seguridad.",
       "color": "#2f9e6a",
       "accent": "#9cffc9",
       "projects": [
+        {
+          "id": "tryhackme",
+          "name": "TryHackMe",
+          "what": "Mi perfil en TryHackMe: salas y retos prácticos de ciberseguridad. Insignias: Linux, Network Fundamentals, World Wide Web, Metasploit, Burp Suite, Intro to Pentesting, OhSINT y Blue.",
+          "learned": "TODO: qué aprendiste",
+          "tech": [
+            "Linux",
+            "Redes",
+            "Metasploit",
+            "Burp Suite"
+          ],
+          "url": "https://tryhackme.com/p/Verduxo",
+          "building": {
+            "type": "antenna"
+          }
+        },
         {
           "id": "ciber-ctf",
           "name": "TODO: retos CTF",
@@ -318,7 +355,8 @@
           "url": "",
           "building": {
             "type": "antenna"
-          }
+          },
+          "hidden": true
         },
         {
           "id": "ciber-lab",
@@ -331,7 +369,8 @@
           "url": "",
           "building": {
             "type": "factory"
-          }
+          },
+          "hidden": true
         },
         {
           "id": "ciber-herramienta",
@@ -344,7 +383,8 @@
           "url": "",
           "building": {
             "type": "tower"
-          }
+          },
+          "hidden": true
         }
       ]
     }

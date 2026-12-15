@@ -1,6 +1,6 @@
 // Página de galería (una por edificio del planeta Arte). Función pura: datos -> documento HTML completo.
 // Se genera al compilar como /galeria/<id>/index.html: HTML real, sin depender de JavaScript.
-import { esc } from './listView.js';
+import { esc, visibleProjects } from './listView.js';
 
 const STYLE = `
 :root{color-scheme:dark;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#05060f;color:#e9ecff}
@@ -30,7 +30,7 @@ img.src=a.href;img.alt=a.querySelector('img').alt;cap.textContent=a.dataset.titl
 d.addEventListener('click',()=>d.close());`;
 
 export function renderGallery(planet, project) {
-  const siblings = planet.projects.filter((p) => p.gallery?.length);
+  const siblings = visibleProjects(planet).filter((p) => p.gallery?.length);
   const items = project.gallery
     .map(
       (im) => `
@@ -69,5 +69,5 @@ export function renderGallery(planet, project) {
 // Todas las galerías del portfolio: [{ id, html }]
 export const allGalleries = (data) =>
   data.planets.flatMap((planet) =>
-    planet.projects.filter((p) => p.gallery?.length).map((p) => ({ id: p.id, html: renderGallery(planet, p) })),
+    visibleProjects(planet).filter((p) => p.gallery?.length).map((p) => ({ id: p.id, html: renderGallery(planet, p) })),
   );
