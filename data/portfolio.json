@@ -27,7 +27,8 @@
           ],
           "url": "https://github.com/verdux0/circuitek",
           "building": {
-            "type": "factory"
+            "type": "camera",
+            "scale": 1
           }
         },
         {
@@ -42,7 +43,20 @@
           ],
           "url": "https://github.com/verdux0/metalibrary",
           "building": {
-            "type": "dome"
+            "type": "bookshelf",
+            "rotate": -30
+          }
+        },
+        {
+          "id": "sendo",
+          "name": "Sendo",
+          "what": "TODO: qué es (repositorio privado por ahora)",
+          "learned": "TODO: qué aprendiste haciéndolo",
+          "tech": [],
+          "url": "https://github.com/verdux0/sendo",
+          "building": {
+            "type": "house",
+            "plane": true
           }
         },
         {
