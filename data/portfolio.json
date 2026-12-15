@@ -60,6 +60,22 @@
           }
         },
         {
+          "id": "github-wall",
+          "name": "GitHub Wall",
+          "what": "Muro de comentarios para tu perfil de GitHub, como los de las redes sociales de antes. Los comentarios son issues, tú apruebas cuáles se ven y una GitHub Action los dibuja como SVG en tu README. Sin servidor ni base de datos.",
+          "learned": "TODO: qué aprendiste haciéndolo",
+          "tech": [
+            "TypeScript",
+            "GitHub Actions",
+            "SVG"
+          ],
+          "url": "https://github.com/verdux0/github-wall",
+          "building": {
+            "type": "githubBubble",
+            "rotate": 50
+          }
+        },
+        {
           "id": "in-this-life",
           "name": "In This Life",
           "what": "Diario personal con estética de MMORPG. PWA que funciona sin conexión.",

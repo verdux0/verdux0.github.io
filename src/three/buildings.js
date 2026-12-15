@@ -31,6 +31,48 @@ const lens = (g, r, len, z, color) => {
   return m;
 };
 
+// Pieza plana extruida a partir de una lista de puntos 2D (mira hacia +Z).
+const flat = (points, depth) => {
+  const shape = new THREE.Shape(points.map(([x, y]) => new THREE.Vector2(x, y)));
+  const geo = new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: false, curveSegments: 6 });
+  geo.translate(0, 0, -depth / 2);
+  return geo;
+};
+
+// Silueta de gato estilo "marca de GitHub", hecha con un polígono: cabeza redonda, orejas y cuello.
+function catPoints(r) {
+  const pts = [];
+  for (let a = -60; a <= 240; a += 15) {
+    const rad = (a * Math.PI) / 180;
+    if (a === 45 || a === 135) {
+      const e = ((a === 45 ? 52 : 128) * Math.PI) / 180;
+      pts.push([Math.cos(e) * r * 1.3, Math.sin(e) * r * 1.25]); // punta de la oreja
+    } else if (!(a > 45 && a < 135 && a !== 90)) {
+      pts.push([Math.cos(rad) * r * 1.15, Math.sin(rad) * r * (a === 90 ? 0.8 : 0.9)]); // cabeza más ancha que alta
+    }
+  }
+  // cuello que baja hasta el borde del círculo
+  pts.push([-r * 0.4, -r * 1.3], [r * 0.4, -r * 1.3]);
+  return pts;
+}
+
+// Bocadillo de cómic: rectángulo redondeado con piquito abajo a la izquierda.
+function bubblePoints(w, h, rr) {
+  const pts = [];
+  const corner = (cx, cy, from) => {
+    for (let i = 0; i <= 4; i++) {
+      const a = ((from + i * 22.5) * Math.PI) / 180;
+      pts.push([cx + Math.cos(a) * rr, cy + Math.sin(a) * rr]);
+    }
+  };
+  corner(w / 2 - rr, -h / 2 + rr, 270);
+  corner(w / 2 - rr, h / 2 - rr, 0);
+  corner(-w / 2 + rr, h / 2 - rr, 90);
+  corner(-w / 2 + rr, -h / 2 + rr, 180);
+  pts.push([-w / 2 + rr, -h / 2], [-w / 2 + rr * 0.2, -h / 2 - rr * 1.6], [-w / 2 + rr * 2.2, -h / 2]);
+  return pts;
+}
+
 const TYPES = {
   tower(g, c) {
     part(g, new THREE.BoxGeometry(0.28, 0.8, 0.28), WALL, 0.4);
@@ -97,6 +139,32 @@ const TYPES = {
         x += bw + 0.004;
         k++;
       }
+    }
+  },
+  // Símbolo de GitHub (gato en un círculo) sobre un poste, con un bocadillo de texto al lado.
+  githubBubble(g, c) {
+    part(g, new THREE.CylinderGeometry(0.13, 0.15, 0.05, 8), WALL, 0.025);
+    part(g, new THREE.CylinderGeometry(0.025, 0.025, 0.2, 6), DARK, 0.15);
+    const sign = new THREE.Group();
+    sign.position.y = 0.4;
+    sign.rotation.x = -0.45; // inclinado hacia atrás: se lee bien desde arriba
+    g.add(sign);
+    const disc = part(sign, new THREE.CylinderGeometry(0.17, 0.17, 0.05, 16), '#1b1f2a', 0);
+    disc.rotation.x = Math.PI / 2;
+    part(sign, new THREE.TorusGeometry(0.17, 0.012, 4, 16), c, 0); // aro de color
+    for (const z of [0.026, -0.026]) {
+      const cat = part(sign, flat(catPoints(0.075), 0.006), '#f4f1e8', 0.015, { z });
+      if (z < 0) cat.rotation.y = Math.PI;
+    }
+    // Bocadillo arriba a la derecha, con tres puntos de "escribiendo…".
+    const bubble = new THREE.Group();
+    bubble.position.set(0.22, 0.2, 0.03);
+    bubble.rotation.z = 0.08;
+    sign.add(bubble);
+    part(bubble, flat(bubblePoints(0.26, 0.15, 0.04), 0.04), '#ffffff', 0);
+    for (let i = -1; i <= 1; i++) {
+      const dot = part(bubble, new THREE.CylinderGeometry(0.018, 0.018, 0.012, 8), c, 0, { x: i * 0.06, z: 0.022 });
+      dot.rotation.x = Math.PI / 2;
     }
   },
 };
