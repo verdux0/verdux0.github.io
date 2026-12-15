@@ -34,8 +34,16 @@ const store = {
   },
 };
 
+// Destello en «Lista» para que se vea que existe, hasta que se abre una vez.
+const listBtn = document.querySelector('[data-view="list"]');
+if (!store.get('listSeen')) listBtn.classList.add('glint');
+
 async function setView(view) {
   if (view === '3d' && !hasWebGL) view = 'list';
+  if (view === 'list') {
+    listBtn.classList.remove('glint');
+    store.set('listSeen', '1');
+  }
   document.body.classList.toggle('view-3d', view === '3d');
   document.body.classList.toggle('view-list', view === 'list');
   buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === view)));

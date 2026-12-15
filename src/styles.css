@@ -49,15 +49,15 @@ button { font: inherit; }
 .view-toggle button[aria-pressed='true'] { background: var(--accent); color: #06102a; font-weight: 600; }
 .view-toggle button:disabled { opacity: 0.4; cursor: not-allowed; }
 
-/* Destello en «Lista» mientras no está activa, para que se vea que existe. */
-.view-toggle button[data-view='list'][aria-pressed='false'] {
+/* Destello en «Lista» hasta que se abre por primera vez (main.js quita la clase .glint). */
+.view-toggle button.glint {
   position: relative;
   color: var(--text);
   background: linear-gradient(110deg, transparent 30%, rgba(160, 225, 255, 0.75) 50%, transparent 70%) no-repeat;
   background-size: 250% 100%;
   animation: glint-sweep 2.4s ease-in-out infinite, glint-glow 2.4s ease-in-out infinite;
 }
-.view-toggle button[data-view='list'][aria-pressed='false']::after {
+.view-toggle button.glint::after {
   content: '✦';
   position: absolute;
   top: -10px; right: -6px;
@@ -315,6 +315,6 @@ button { font: inherit; }
 @media (prefers-reduced-motion: reduce) {
   .term, .hint { transition: none; }
   .term.open, .term-cursor { animation: none; }
-  .view-toggle button[data-view='list'] { animation: none !important; }
-  .view-toggle button[data-view='list']::after { animation: none !important; opacity: 1 !important; }
+  .view-toggle button.glint { animation: none; }
+  .view-toggle button.glint::after { animation: none; opacity: 1; }
 }
