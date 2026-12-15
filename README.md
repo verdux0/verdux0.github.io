@@ -30,7 +30,8 @@ Añadir un proyecto es añadir un objeto a `projects` de su planeta:
 }
 ```
 
-Tipos de edificio: `tower`, `house`, `dome`, `antenna`, `pyramid`, `castle`, `factory` (se definen en `src/three/buildings.js`).
+Tipos de edificio: `tower`, `house`, `dome`, `antenna`, `pyramid`, `castle`, `factory`, `camera` (se definen en `src/three/buildings.js`).
+Opcionales en `building`: `color` (cambia el color de acento) y `scale` (tamaño; 1 = normal, 1.5 = un 50 % más grande).
 Los edificios se colocan solos sobre el planeta. Los textos con `TODO` son de relleno.
 
 ## Galerías de arte

@@ -23,6 +23,14 @@ function part(group, geometry, color, y, { x = 0, z = 0, ry = 0 } = {}) {
 const WALL = '#e8e4da';
 const DARK = '#2a2f45';
 
+// Escala uniforme dentro de un tipo (para piezas pequeñas pensadas a otra medida).
+const S = 2.6;
+const lens = (g, r, len, z, color) => {
+  const m = part(g, new THREE.CylinderGeometry(r * S, r * S, len * S, 8), color, 0.05 * S, { z: z * S });
+  m.rotation.x = Math.PI / 2;
+  return m;
+};
+
 const TYPES = {
   tower(g, c) {
     part(g, new THREE.BoxGeometry(0.28, 0.8, 0.28), WALL, 0.4);
@@ -56,6 +64,17 @@ const TYPES = {
     part(g, new THREE.BoxGeometry(0.46, 0.24, 0.3), WALL, 0.12);
     part(g, new THREE.CylinderGeometry(0.05, 0.06, 0.5, 6), c, 0.25, { x: 0.14, z: 0.06 });
     part(g, new THREE.CylinderGeometry(0.04, 0.05, 0.4, 6), c, 0.2, { x: -0.04, z: 0.06 });
+  },
+  // Cámara de fotos réflex: cuerpo oscuro con franja de color y objetivo mirando hacia +Z.
+  camera(g, c) {
+    part(g, new THREE.BoxGeometry(0.17 * S, 0.1 * S, 0.07 * S), DARK, 0.05 * S);
+    part(g, new THREE.BoxGeometry(0.172 * S, 0.03 * S, 0.072 * S), c, 0.05 * S);
+    part(g, new THREE.BoxGeometry(0.035 * S, 0.1 * S, 0.03 * S), DARK, 0.05 * S, { x: 0.07 * S, z: 0.045 * S });
+    part(g, new THREE.CylinderGeometry(0.03 * S, 0.045 * S, 0.035 * S, 4), DARK, 0.115 * S, { x: -0.01 * S, ry: Math.PI / 4 });
+    part(g, new THREE.BoxGeometry(0.035 * S, 0.018 * S, 0.02 * S), '#f4f1e8', 0.112 * S, { x: -0.055 * S, z: 0.02 * S });
+    part(g, new THREE.CylinderGeometry(0.011 * S, 0.011 * S, 0.012 * S, 6), '#ff5a5a', 0.106 * S, { x: 0.06 * S });
+    [lens(g, 0.042, 0.03, 0.05, '#9aa3b5'), lens(g, 0.037, 0.035, 0.08, DARK), lens(g, 0.04, 0.012, 0.1, c), lens(g, 0.03, 0.004, 0.107, '#0d1020')]
+      .forEach((m) => (m.position.x = -0.01 * S));
   },
 };
 

@@ -80,14 +80,18 @@ export class Planet {
 
     const model = createBuilding(b.type, b.color || this.data.accent);
     model.rotation.y = (project.id.length * 0.7) % (Math.PI * 2);
+    // Tamaño opcional desde el JSON (building.scale, 1 = normal).
+    const size = Number(b.scale) > 0 ? Number(b.scale) : 1;
+    model.scale.setScalar(size);
     pivot.add(model);
 
     // Caja invisible más grande que el edificio: más fácil de tocar con el dedo.
     const hit = new THREE.Mesh(new THREE.BoxGeometry(0.6, 1.1, 0.6), new THREE.MeshBasicMaterial({ visible: false }));
-    hit.position.y = 0.45;
+    hit.scale.setScalar(Math.max(size, 1));
+    hit.position.y = 0.45 * Math.max(size, 1);
     pivot.add(hit);
 
-    pivot.userData = { project, model, dir };
+    pivot.userData = { project, model, dir, size };
     this.group.add(pivot);
     this.buildings.push(pivot);
   }
@@ -163,10 +167,11 @@ export class Planet {
       if (this.group.quaternion.angleTo(this.focusQ) < 0.002) this.focusQ = null;
     }
     for (const b of this.buildings) {
-      const { model } = b.userData;
+      const { model, size } = b.userData;
       let target = 1;
       if (b === this.hovered) target = 1.15;
       if (b === this.selected) target = 1.2 + Math.sin(this.time * 5) * 0.05;
+      target *= size;
       const s = THREE.MathUtils.lerp(model.scale.x, target, 1 - Math.pow(0.001, dt));
       model.scale.setScalar(s);
     }

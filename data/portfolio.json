@@ -27,7 +27,8 @@
           ],
           "url": "https://github.com/verdux0/circuitek",
           "building": {
-            "type": "factory"
+            "type": "camera",
+            "scale": 1
           }
         },
         {
