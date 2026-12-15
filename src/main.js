@@ -18,12 +18,28 @@ const hasWebGL = (() => {
 let universe = null;
 const buttons = document.querySelectorAll('.view-toggle button');
 
+// localStorage puede fallar (modo privado, marcos aislados): nunca rompe la página.
+const store = {
+  get: (k) => {
+    try {
+      return localStorage.getItem(k);
+    } catch {
+      return null;
+    }
+  },
+  set: (k, v) => {
+    try {
+      localStorage.setItem(k, v);
+    } catch {}
+  },
+};
+
 async function setView(view) {
   if (view === '3d' && !hasWebGL) view = 'list';
   document.body.classList.toggle('view-3d', view === '3d');
   document.body.classList.toggle('view-list', view === 'list');
   buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === view)));
-  localStorage.setItem('view', view);
+  store.set('view', view);
 
   if (view === '3d') {
     // Three.js solo se descarga si se usa la vista 3D.
@@ -32,7 +48,7 @@ async function setView(view) {
       universe = createUniverse({
         data,
         canvas: document.getElementById('scene'),
-        cardEl: document.getElementById('card'),
+        labelsEl: document.getElementById('labels'),
         titleEl: document.getElementById('planet-title'),
         hintEl: document.getElementById('hint'),
         prevBtn: document.getElementById('prev-planet'),
@@ -48,5 +64,5 @@ async function setView(view) {
 buttons.forEach((b) => b.addEventListener('click', () => setView(b.dataset.view)));
 
 if (!hasWebGL) document.querySelector('[data-view="3d"]').disabled = true;
-const initial = location.hash === '#lista' ? 'list' : localStorage.getItem('view') || '3d';
+const initial = location.hash === '#lista' ? 'list' : store.get('view') || '3d';
 setView(initial);

@@ -3,12 +3,12 @@ import { Stage } from './Stage.js';
 import { Planet } from './Planet.js';
 import { RotationControls } from './RotationControls.js';
 import { NavArrows } from './NavArrows.js';
-import { Card } from '../ui/card.js';
+import { ProjectLabels } from '../ui/labels.js';
 
 const SLIDE = 14; // distancia a la que se aparta un planeta al cambiar
 
 // Vista 3D: escenario + planetas en fila (navegación lineal con flechas) + clic en edificios -> cartel.
-export function createUniverse({ data, canvas, cardEl, titleEl, hintEl, prevBtn, nextBtn }) {
+export function createUniverse({ data, canvas, labelsEl, titleEl, hintEl, prevBtn, nextBtn }) {
   const stage = new Stage(canvas);
   const raycaster = new THREE.Raycaster();
   const ndc = new THREE.Vector2();
@@ -22,13 +22,24 @@ export function createUniverse({ data, canvas, cardEl, titleEl, hintEl, prevBtn,
   let index = 0;
   let current = planets[0];
 
-  const card = new Card(cardEl, {
+  const labels = new ProjectLabels(stage, labelsEl, {
+    onPick: (b) => openProject(b),
     onClose: () => {
       current.select(null);
       current.setOffset(0, 0);
       controls.idleSpin = 0.08;
     },
   });
+
+  function openProject(b) {
+    hintEl.classList.add('gone');
+    current.select(b);
+    controls.idleSpin = 0;
+    labels.expand(b);
+    // Deja sitio al cartel abierto: el planeta se aparta a la izquierda (horizontal) o hacia abajo (vertical).
+    const vertical = stage.camera.aspect < 1;
+    current.setOffset(vertical ? 0 : -1.3, vertical ? -1.8 : 0);
+  }
 
   const pickAt = (x, y) => {
     ndc.set(x, y);
@@ -39,14 +50,8 @@ export function createUniverse({ data, canvas, cardEl, titleEl, hintEl, prevBtn,
   const controls = new RotationControls(canvas, {
     onTap: (x, y) => {
       const b = pickAt(x, y);
-      if (!b) return card.close();
-      hintEl.classList.add('gone');
-      current.select(b);
-      controls.idleSpin = 0;
-      card.open(b.userData.project);
-      // Deja sitio al cartel: a la derecha en horizontal, abajo en vertical (mismo criterio que el CSS).
-      const vertical = matchMedia('(max-width: 700px), (orientation: portrait)').matches;
-      current.setOffset(vertical ? 0 : -1.4, vertical ? 1.1 : 0);
+      if (!b) return labels.close();
+      openProject(b);
     },
     onHover: (x, y) => {
       const b = pickAt(x, y);
@@ -58,10 +63,11 @@ export function createUniverse({ data, canvas, cardEl, titleEl, hintEl, prevBtn,
 
   function goTo(i) {
     if (i < 0 || i >= planets.length) return;
-    card.close();
+    labels.close();
     current.setHovered(null);
     index = i;
     current = planets[i];
+    labels.setPlanet(current);
     planets.forEach((p, j) => p.setOffset((j - i) * SLIDE, 0));
     controls.attach(current.group);
     titleEl.textContent = current.data.name;
@@ -93,6 +99,7 @@ export function createUniverse({ data, canvas, cardEl, titleEl, hintEl, prevBtn,
       const visible = Math.abs(p.group.position.x) < SLIDE * 0.9;
       p.group.visible = p.atmosphere.visible = visible;
     });
+    labels.update();
   });
 
   const fromHash = planets.findIndex((p) => location.hash === `#planeta-${p.data.id}`);
@@ -109,7 +116,7 @@ export function createUniverse({ data, canvas, cardEl, titleEl, hintEl, prevBtn,
       stage.start();
     },
     stop: () => {
-      card.close();
+      labels.close();
       stage.stop();
     },
   };

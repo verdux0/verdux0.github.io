@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { createBuilding } from './buildings.js';
+import { visibleProjects } from '../listView.js';
 
 // Planeta genérico: se construye entero a partir de un objeto "planet" del JSON.
 // Esfera low-poly + un edificio por proyecto, repartidos solos por la superficie.
@@ -9,6 +10,7 @@ const FRONT = new THREE.Vector3(0, 0, 1);
 
 // Reparte n puntos de forma uniforme sobre la esfera (espiral de Fibonacci).
 function spread(n, i) {
+  if (n === 1) return new THREE.Vector3(0, 0.35, 1).normalize(); // uno solo: de frente, para que se vea al entrar
   const y = (1 - ((i + 0.5) / n) * 2) * 0.85; // 0.85: evita los polos
   const r = Math.sqrt(1 - y * y);
   const t = GOLDEN * i;
@@ -35,7 +37,8 @@ export class Planet {
 
     this.#makeSurface(rand);
     this.#makeAtmosphere();
-    data.projects.forEach((project, i) => this.#addBuilding(project, spread(data.projects.length, i)));
+    const projects = visibleProjects(data);
+    projects.forEach((project, i) => this.#addBuilding(project, spread(projects.length, i)));
     this.#makeTrees(rand, 60);
   }
 
