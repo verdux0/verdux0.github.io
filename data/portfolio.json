@@ -48,6 +48,18 @@
           }
         },
         {
+          "id": "sendo",
+          "name": "Sendo",
+          "what": "TODO: qué es (repositorio privado por ahora)",
+          "learned": "TODO: qué aprendiste haciéndolo",
+          "tech": [],
+          "url": "https://github.com/verdux0/sendo",
+          "building": {
+            "type": "house",
+            "plane": true
+          }
+        },
+        {
           "id": "in-this-life",
           "name": "In This Life",
           "what": "Diario personal con estética de MMORPG. PWA que funciona sin conexión.",

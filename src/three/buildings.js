@@ -103,6 +103,31 @@ const TYPES = {
 
 export const buildingTypes = Object.keys(TYPES);
 
+// Avión de papel que da vueltas alrededor del edificio (JSON: building.plane: true).
+// Devuelve un grupo con tick(t) para animarlo; el planeta lo llama en cada frame.
+export function createPaperPlane({ radius = 0.42, height = 0.5, speed = 0.9 } = {}) {
+  const nose = [0, 0, 0.12], top = [0, 0, -0.08], keel = [0, -0.035, -0.08];
+  const left = [-0.075, 0.012, -0.08], right = [0.075, 0.012, -0.08];
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute([...nose, ...left, ...top, ...nose, ...top, ...right, ...nose, ...top, ...keel], 3));
+  geo.computeVertexNormals();
+  const plane = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: '#f4f1e8', flatShading: true, side: THREE.DoubleSide, roughness: 0.9 }));
+  plane.scale.setScalar(1.5);
+  plane.rotation.y = Math.PI; // la órbita gira hacia -Z: el morro mira en esa dirección
+  const holder = new THREE.Group();
+  holder.position.set(radius, height, 0);
+  holder.rotation.z = 0.35; // se inclina hacia dentro, como al girar
+  holder.add(plane);
+  const orbit = new THREE.Group();
+  orbit.add(holder);
+  orbit.userData.tick = (t) => {
+    orbit.rotation.y = t * speed;
+    holder.position.y = height + Math.sin(t * 2.3) * 0.04;
+    plane.rotation.x = Math.sin(t * 2.3 + 1) * 0.15;
+  };
+  return orbit;
+}
+
 export function createBuilding(type, accent) {
   const group = new THREE.Group();
   (TYPES[type] || TYPES.house)(group, accent);

@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { createBuilding } from './buildings.js';
+import { createBuilding, createPaperPlane } from './buildings.js';
 import { visibleProjects } from '../listView.js';
 
 // Planeta genérico: se construye entero a partir de un objeto "planet" del JSON.
@@ -28,6 +28,7 @@ export class Planet {
     this.data = data;
     this.group = new THREE.Group();
     this.buildings = [];
+    this.animated = [];
     this.hovered = null;
     this.selected = null;
     this.focusQ = null;
@@ -85,6 +86,13 @@ export class Planet {
     const size = Number(b.scale) > 0 ? Number(b.scale) : 1;
     model.scale.setScalar(size);
     pivot.add(model);
+    // Avión de papel opcional dando vueltas alrededor (building.plane: true).
+    if (b.plane) {
+      const plane = createPaperPlane();
+      plane.traverse((o) => (o.raycast = () => {})); // no tapa los clics
+      model.add(plane);
+      this.animated.push(plane);
+    }
 
     // Caja invisible más grande que el edificio: más fácil de tocar con el dedo.
     const hit = new THREE.Mesh(new THREE.BoxGeometry(0.6, 1.1, 0.6), new THREE.MeshBasicMaterial({ visible: false }));
@@ -167,6 +175,7 @@ export class Planet {
       this.group.quaternion.slerp(this.focusQ, 1 - Math.pow(0.002, dt));
       if (this.group.quaternion.angleTo(this.focusQ) < 0.002) this.focusQ = null;
     }
+    for (const a of this.animated) a.userData.tick(this.time);
     for (const b of this.buildings) {
       const { model, size } = b.userData;
       let target = 1;
