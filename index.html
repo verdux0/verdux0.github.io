@@ -17,22 +17,13 @@
 
     <div id="space">
       <canvas id="scene" aria-hidden="true"></canvas>
+      <div class="labels" id="labels"></div>
       <p class="planet-title" id="planet-title" aria-live="polite"></p>
       <button type="button" class="nav-arrow prev" id="prev-planet" hidden></button>
       <button type="button" class="nav-arrow next" id="next-planet" hidden></button>
       <p class="hint" id="hint">Arrastra para girar · toca un edificio</p>
     </div>
 
-    <aside id="card" class="card" role="dialog" aria-modal="false" aria-labelledby="card-title" hidden>
-      <button type="button" class="card-close" aria-label="Cerrar">×</button>
-      <h2 id="card-title"></h2>
-      <dl>
-        <dt>Qué es</dt><dd data-field="what"></dd>
-        <dt>Qué aprendí</dt><dd data-field="learned"></dd>
-      </dl>
-      <ul class="tech" data-field="tech" aria-label="Tecnologías"></ul>
-      <a class="project-link" data-field="url" target="_blank" rel="noopener">Ver proyecto</a>
-    </aside>
 
     <main id="list-view"><!--LIST--></main>
 
