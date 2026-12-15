@@ -49,6 +49,35 @@ button { font: inherit; }
 .view-toggle button[aria-pressed='true'] { background: var(--accent); color: #06102a; font-weight: 600; }
 .view-toggle button:disabled { opacity: 0.4; cursor: not-allowed; }
 
+/* Destello en «Lista» hasta que alguien la abre por primera vez (main.js quita la clase). */
+.view-toggle button.glint {
+  position: relative;
+  color: var(--text);
+  background: linear-gradient(110deg, transparent 35%, rgba(127, 209, 255, 0.45) 50%, transparent 65%) no-repeat;
+  background-size: 250% 100%;
+  animation: glint-sweep 3.2s ease-in-out infinite;
+}
+.view-toggle button.glint::after {
+  content: '✦';
+  position: absolute;
+  top: -9px; right: -5px;
+  color: #ffd23f;
+  font-size: 15px;
+  line-height: 1;
+  text-shadow: 0 0 6px rgba(255, 210, 63, 0.9);
+  animation: glint-star 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes glint-sweep {
+  0%, 55% { background-position: 120% 0; }
+  85%, 100% { background-position: -20% 0; }
+}
+@keyframes glint-star {
+  0%, 60%, 100% { transform: scale(0.4) rotate(0deg); opacity: 0; }
+  75% { transform: scale(1.2) rotate(90deg); opacity: 1; }
+  90% { transform: scale(0.8) rotate(180deg); opacity: 0.8; }
+}
+
 /* ---------- Vista 3D ---------- */
 #space { position: fixed; inset: 0; }
 #scene { width: 100%; height: 100%; display: block; cursor: grab; }
@@ -203,26 +232,85 @@ button { font: inherit; }
 .term-link { color: #021008; background: var(--phosphor); text-shadow: none; padding: 0 4px; text-decoration: none; font-weight: 700; }
 .term-link:hover, .term-link:focus-visible { background: #b6ffd0; outline: none; }
 
-/* ---------- Vista lista ---------- */
-#list-view { max-width: 860px; margin: 0 auto; padding: 72px 20px 60px; }
-.list-header h1 { margin: 0; font-size: 2.2rem; }
-.list-meta { color: var(--muted); }
-.list-header nav ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.list-header nav a { display: inline-block; border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; text-decoration: none; }
-.planet-section { margin-top: 40px; }
-.planet-section h2 { border-left: 6px solid var(--planet); padding-left: 10px; }
-.planet-desc { color: var(--muted); }
-.projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
-.project { border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; background: rgba(255, 255, 255, 0.02); }
-.project h3 { margin: 0 0 4px; }
-.project dl { margin: 0 0 12px; }
-.project dt { color: var(--muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; margin-top: 10px; }
-.project dd { margin: 4px 0 0; line-height: 1.45; }
-.tech { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 0 0 14px; }
-.tech li { border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; font-size: 0.8rem; }
-.project-link { font-weight: 600; }
+/* ---------- Vista lista ----------
+   Una columna, filas separadas por líneas finas, una sola idea por nivel: nombre > qué es > detalles. */
+#list-view {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 88px 20px 80px;
+  line-height: 1.55;
+}
+.list-header h1 { margin: 0; font-size: clamp(2.2rem, 6vw, 3.2rem); line-height: 1.05; letter-spacing: -0.02em; }
+.list-meta { margin: 10px 0 0; color: var(--muted); }
+.list-meta a { color: inherit; }
+.list-tagline { margin: 14px 0 0; font-size: 1.15rem; max-width: 60ch; }
+
+.list-nav {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  margin: 32px -20px 0;
+  padding: 12px 20px;
+  background: rgba(5, 6, 15, 0.88);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.list-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 20px; }
+.list-nav a { color: var(--muted); text-decoration: none; font-size: 0.95rem; display: inline-flex; align-items: center; gap: 8px; padding: 4px 0; }
+.list-nav a::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--planet); }
+.list-nav a:hover, .list-nav a:focus-visible { color: var(--text); }
+
+.planet-section { margin-top: 56px; scroll-margin-top: 64px; }
+.section-head { display: flex; align-items: baseline; gap: 10px; }
+.section-head h2 { margin: 0; font-size: 1.5rem; }
+.section-head h2::before {
+  content: '';
+  display: inline-block;
+  width: 10px; height: 10px;
+  margin-right: 10px;
+  border-radius: 50%;
+  background: var(--planet);
+  vertical-align: 0.15em;
+}
+.section-count { color: var(--muted); font-size: 0.9rem; }
+.planet-desc { margin: 4px 0 0; color: var(--muted); }
+.empty { color: var(--muted); margin: 16px 0 0; }
+
+.rows { list-style: none; margin: 16px 0 0; padding: 0; border-top: 1px solid var(--line); }
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 16px;
+  padding: 16px 4px;
+  border-bottom: 1px solid var(--line);
+  transition: background 0.15s;
+}
+.row-body { min-width: 0; }
+.row h3 { margin: 0; font-size: 1.08rem; }
+.row h3 a { color: var(--text); text-decoration: none; }
+.row h3 a::after { content: ''; position: absolute; inset: 0; } /* toda la fila es el enlace */
+.row-what { margin: 2px 0 0; color: #c9cfee; max-width: 62ch; }
+.row-learned { margin: 6px 0 0; color: var(--muted); font-size: 0.92rem; }
+.row-learned span { color: var(--text); }
+.row-meta { grid-column: 1; margin: 6px 0 0; color: var(--muted); font-size: 0.82rem; }
+.row-meta:empty { display: none; }
+.row-go { grid-column: 2; grid-row: 1; align-self: center; color: var(--muted); font-size: 1.1rem; transition: transform 0.15s, color 0.15s; }
+.row.has-link:hover { background: rgba(255, 255, 255, 0.03); }
+.row.has-link:hover .row-go { color: var(--planet); transform: translateX(3px); }
+.row h3 a:focus-visible { outline: none; }
+.row:has(h3 a:focus-visible) { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+/* En pantallas estrechas el selector 3D/Lista ocupa la esquina: la barra de secciones no se pega arriba. */
+@media (max-width: 900px) {
+  .list-nav { position: static; background: none; backdrop-filter: none; margin: 24px 0 0; padding: 0; border: 0; }
+  .planet-section { margin-top: 44px; scroll-margin-top: 16px; }
+  .row { padding: 14px 2px; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .term, .hint { transition: none; }
   .term.open, .term-cursor { animation: none; }
+  .view-toggle button.glint { animation: none; }
+  .view-toggle button.glint::after { animation: none; opacity: 1; }
 }
