@@ -76,6 +76,29 @@ const TYPES = {
     [lens(g, 0.042, 0.03, 0.05, '#9aa3b5'), lens(g, 0.037, 0.035, 0.08, DARK), lens(g, 0.04, 0.012, 0.1, c), lens(g, 0.03, 0.004, 0.107, '#0d1020')]
       .forEach((m) => (m.position.x = -0.01 * S));
   },
+  // Estantería de libros: marco de madera, tres baldas y lomos de colores (uno con el acento).
+  bookshelf(g, c) {
+    const W = 0.48, H = 0.62, D = 0.2, T = 0.03;
+    const WOOD = '#8a5a3c';
+    part(g, new THREE.BoxGeometry(W, H, T), WOOD, H / 2, { z: -D / 2 + T / 2 }); // fondo
+    for (const x of [-W / 2 + T / 2, W / 2 - T / 2]) part(g, new THREE.BoxGeometry(T, H, D), WOOD, H / 2, { x }); // laterales
+    const levels = [0, 0.2, 0.4, H - T];
+    for (const y of levels) part(g, new THREE.BoxGeometry(W, T, D), WOOD, y + T / 2); // baldas y techo
+    const colors = [c, '#ff5a5a', '#f4c95d', WALL, '#6bcB77', DARK, '#b48cff'];
+    let k = 0;
+    for (let row = 0; row < 3; row++) {
+      let x = -W / 2 + T + 0.01;
+      while (true) {
+        const bw = 0.035 + ((k * 7) % 3) * 0.01;
+        if (x + bw > W / 2 - T - 0.01) break;
+        const bh = 0.12 + ((k * 5) % 4) * 0.012;
+        const book = part(g, new THREE.BoxGeometry(bw, bh, D * 0.75), colors[k % colors.length], levels[row] + T + bh / 2, { x: x + bw / 2, z: 0.01 });
+        if (k % 9 === 4) book.rotation.z = 0.25; // algún libro inclinado
+        x += bw + 0.004;
+        k++;
+      }
+    }
+  },
 };
 
 export const buildingTypes = Object.keys(TYPES);

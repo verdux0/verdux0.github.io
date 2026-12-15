@@ -79,7 +79,8 @@ export class Planet {
     pivot.position.copy(dir).multiplyScalar(PLANET_RADIUS * 0.985);
 
     const model = createBuilding(b.type, b.color || this.data.accent);
-    model.rotation.y = (project.id.length * 0.7) % (Math.PI * 2);
+    // Giro sobre sí mismo: building.rotate (grados) o uno automático según el id.
+    model.rotation.y = b.rotate != null ? THREE.MathUtils.degToRad(b.rotate) : (project.id.length * 0.7) % (Math.PI * 2);
     // Tamaño opcional desde el JSON (building.scale, 1 = normal).
     const size = Number(b.scale) > 0 ? Number(b.scale) : 1;
     model.scale.setScalar(size);

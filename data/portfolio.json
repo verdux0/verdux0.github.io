@@ -43,7 +43,8 @@
           ],
           "url": "https://github.com/verdux0/metalibrary",
           "building": {
-            "type": "dome"
+            "type": "bookshelf",
+            "rotate": -30
           }
         },
         {
