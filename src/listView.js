@@ -18,7 +18,7 @@ export const ageFrom = (birthYear, now = new Date()) => now.getFullYear() - birt
 
 // Los textos pendientes ("TODO: ...") no se publican en la lista: un campo que empieza por TODO se omite,
 // y si el TODO va al final, se corta ahí.
-export const clean = (s = '') => (/^\s*TODO\b/i.test(s) ? '' : String(s).split(/\s*TODO\b/i)[0].trim());
+export const clean = (s = '') => (/^\s*TODO\b/.test(s) ? '' : String(s).split(/\s*TODO\b/)[0].trim());
 
 function renderProject(p) {
   const what = clean(p.what);
