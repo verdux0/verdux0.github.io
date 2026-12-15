@@ -32,6 +32,21 @@
           }
         },
         {
+          "id": "metalibrary",
+          "name": "Metalibrary",
+          "what": "Biblioteca personal de PDFs: subes un PDF y crea su ficha sola (título, autor, resumen y portada). Busca incluso por lo que dice dentro del texto.",
+          "learned": "TODO: qué aprendiste haciéndolo",
+          "tech": [
+            "Python",
+            "Django",
+            "Bootstrap"
+          ],
+          "url": "https://github.com/verdux0/metalibrary",
+          "building": {
+            "type": "dome"
+          }
+        },
+        {
           "id": "in-this-life",
           "name": "In This Life",
           "what": "Diario personal con estética de MMORPG. PWA que funciona sin conexión.",
