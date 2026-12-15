@@ -49,33 +49,37 @@ button { font: inherit; }
 .view-toggle button[aria-pressed='true'] { background: var(--accent); color: #06102a; font-weight: 600; }
 .view-toggle button:disabled { opacity: 0.4; cursor: not-allowed; }
 
-/* Destello en «Lista» hasta que alguien la abre por primera vez (main.js quita la clase). */
-.view-toggle button.glint {
+/* Destello en «Lista» mientras no está activa, para que se vea que existe. */
+.view-toggle button[data-view='list'][aria-pressed='false'] {
   position: relative;
   color: var(--text);
-  background: linear-gradient(110deg, transparent 35%, rgba(127, 209, 255, 0.45) 50%, transparent 65%) no-repeat;
+  background: linear-gradient(110deg, transparent 30%, rgba(160, 225, 255, 0.75) 50%, transparent 70%) no-repeat;
   background-size: 250% 100%;
-  animation: glint-sweep 3.2s ease-in-out infinite;
+  animation: glint-sweep 2.4s ease-in-out infinite, glint-glow 2.4s ease-in-out infinite;
 }
-.view-toggle button.glint::after {
+.view-toggle button[data-view='list'][aria-pressed='false']::after {
   content: '✦';
   position: absolute;
-  top: -9px; right: -5px;
+  top: -10px; right: -6px;
   color: #ffd23f;
-  font-size: 15px;
+  font-size: 18px;
   line-height: 1;
-  text-shadow: 0 0 6px rgba(255, 210, 63, 0.9);
-  animation: glint-star 3.2s ease-in-out infinite;
+  text-shadow: 0 0 8px rgba(255, 210, 63, 1), 0 0 16px rgba(255, 210, 63, 0.7);
+  animation: glint-star 2.4s ease-in-out infinite;
   pointer-events: none;
 }
 @keyframes glint-sweep {
-  0%, 55% { background-position: 120% 0; }
-  85%, 100% { background-position: -20% 0; }
+  0%, 45% { background-position: 120% 0; }
+  80%, 100% { background-position: -20% 0; }
+}
+@keyframes glint-glow {
+  0%, 45%, 100% { box-shadow: 0 0 0 0 rgba(127, 209, 255, 0); }
+  70% { box-shadow: 0 0 14px 3px rgba(127, 209, 255, 0.7); }
 }
 @keyframes glint-star {
-  0%, 60%, 100% { transform: scale(0.4) rotate(0deg); opacity: 0; }
-  75% { transform: scale(1.2) rotate(90deg); opacity: 1; }
-  90% { transform: scale(0.8) rotate(180deg); opacity: 0.8; }
+  0%, 50%, 100% { transform: scale(0.3) rotate(0deg); opacity: 0; }
+  70% { transform: scale(1.3) rotate(90deg); opacity: 1; }
+  88% { transform: scale(0.9) rotate(180deg); opacity: 0.9; }
 }
 
 /* ---------- Vista 3D ---------- */
@@ -311,6 +315,6 @@ button { font: inherit; }
 @media (prefers-reduced-motion: reduce) {
   .term, .hint { transition: none; }
   .term.open, .term-cursor { animation: none; }
-  .view-toggle button.glint { animation: none; }
-  .view-toggle button.glint::after { animation: none; opacity: 1; }
+  .view-toggle button[data-view='list'] { animation: none !important; }
+  .view-toggle button[data-view='list']::after { animation: none !important; opacity: 1 !important; }
 }
